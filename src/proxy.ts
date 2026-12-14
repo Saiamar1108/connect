@@ -22,9 +22,10 @@ export async function proxy(request: NextRequest) {
   });
 
   // Refreshes the auth token; must run before any redirect decision.
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims verifies the session token locally (no extra network call when possible),
+  // which keeps every click fast. Pages still re-check the user on the server.
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims?.sub ? data.claims : null;
 
   const path = request.nextUrl.pathname;
   if (!user && PROTECTED.some((p) => path === p || path.startsWith(p + "/"))) {
