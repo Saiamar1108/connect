@@ -146,7 +146,7 @@ export function LoginForm({ mode }: { mode: "student" | "staff" }) {
           >
             <EmailField mode={mode} email={email} setEmail={setEmail} />
             <Field label="Password">
-              <Input type="password" autoComplete="current-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required />
+              <Input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
             </Field>
             <div className="flex justify-end">
               {mode === "student" ? (
@@ -247,7 +247,6 @@ function EmailField({ mode, email, setEmail }: { mode: "student" | "staff"; emai
           autoComplete="username"
           autoCapitalize="none"
           spellCheck={false}
-          placeholder="ankitha"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
@@ -259,7 +258,6 @@ function EmailField({ mode, email, setEmail }: { mode: "student" | "staff"; emai
       <Input
         type="email"
         autoComplete="email"
-        placeholder="you@student.university.edu"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         required

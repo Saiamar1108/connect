@@ -65,7 +65,7 @@ Without the Supabase variables the landing page still renders, and the auth page
 
 Public registration **always** creates students. The database ignores any role sent from the browser, and users cannot change their own `role`, `department_id`, `email` or `student_id`. Only an administrator can create staff.
 
-Student roll numbers must be `25`, then 3–8 letters, then 3–5 digits (for example `25MVCAIR0003`); the database rejects anything else. Every student is in year 2, so there is no year field.
+Student roll numbers must be `25`, then 3–8 letters, then 3–5 digits (for example `25ABCDE0001`); the database rejects anything else. Every student is in year 2, so there is no year field.
 
 **Option A: script (recommended).** Add `SUPABASE_SERVICE_ROLE_KEY` to `.env.local`, then run:
 

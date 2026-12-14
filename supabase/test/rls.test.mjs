@@ -75,7 +75,7 @@ ok((await db.query("select department_id from profiles where id=$1", [ids.B])).r
 ok(!!dup.error, "duplicate student id is rejected");
 const sidA = (await db.query("select student_id from profiles where id=$1", [ids.A])).rows[0].student_id;
 ok(sidA === "25MVCAIR0001", "roll number stored uppercase", sidA);
-for (const bad of ["21CSE001", "25MVCAIR12", "25MVCAIR123456", "25AB0003", "26MVCAIR0003", "25MVC-AIR0003"]) {
+for (const bad of ["21CSE001", "25MVCAIR12", "25MVCAIR123456", "25AB0003", "26ABCDE0003", "25ABC-DE0003"]) {
   const r = await tryq("insert into auth.users (id,email,raw_user_meta_data) values (gen_random_uuid(),$2,$1)", [JSON.stringify({ student_id: bad }), `${bad}@uni.edu`]);
   ok(!!r.error, `roll number ${bad} is rejected`);
 }

@@ -25,7 +25,7 @@ const empty: Form = { full_name: "", student_id: "", email: "", phone: "", depar
 function validate(f: Form) {
   const e: Partial<Record<keyof Form, string>> = {};
   if (f.full_name.trim().length < 3) e.full_name = "Enter your full name.";
-  if (!/^[A-Z]{3,8}[0-9]{3,5}$/.test(f.student_id.trim().toUpperCase())) e.student_id = "Use letters then digits, like 25MVCAIR0003.";
+  if (!/^[A-Z]{3,8}[0-9]{3,5}$/.test(f.student_id.trim().toUpperCase())) e.student_id = "Use 3–8 letters followed by 3–5 digits.";
   if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) e.email = "Enter a valid email address.";
   if (!/^\+?[0-9\s-]{10,15}$/.test(f.phone.trim())) e.phone = "Enter a valid mobile number.";
   if (!f.department_id) e.department_id = "Choose your section.";
@@ -110,7 +110,7 @@ export function RegisterForm() {
       {serverError && <Alert>{serverError}</Alert>}
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Full name" error={errors.full_name} className="sm:col-span-2">
-          <Input value={f.full_name} onChange={set("full_name")} invalid={!!errors.full_name} autoComplete="name" placeholder="Aarav Sharma" />
+          <Input value={f.full_name} onChange={set("full_name")} invalid={!!errors.full_name} autoComplete="name" />
         </Field>
         <Field label="Roll number" error={errors.student_id}>
           <div className="flex">
@@ -122,7 +122,6 @@ export function RegisterForm() {
               onChange={(e) => setF((p) => ({ ...p, student_id: e.target.value.replace(/[^a-z0-9]/gi, "").toUpperCase().replace(/^25(?=[A-Z])/, "").slice(0, 13) }))}
               invalid={!!errors.student_id}
               className="rounded-l-none font-mono uppercase tracking-widest"
-              placeholder="MVCAIR0003"
               inputMode="text"
               autoCapitalize="characters"
               spellCheck={false}
@@ -131,10 +130,10 @@ export function RegisterForm() {
           </div>
         </Field>
         <Field label="Mobile number" error={errors.phone}>
-          <Input value={f.phone} onChange={set("phone")} invalid={!!errors.phone} type="tel" autoComplete="tel" placeholder="+91 98765 43210" />
+          <Input value={f.phone} onChange={set("phone")} invalid={!!errors.phone} type="tel" autoComplete="tel" />
         </Field>
         <Field label="Email" error={errors.email} className="sm:col-span-2">
-          <Input value={f.email} onChange={set("email")} invalid={!!errors.email} type="email" autoComplete="email" placeholder="you@student.university.edu" />
+          <Input value={f.email} onChange={set("email")} invalid={!!errors.email} type="email" autoComplete="email" />
         </Field>
         <Field label="Section" error={errors.department_id} className="sm:col-span-2">
           <div role="radiogroup" aria-label="Section" className="grid grid-cols-5 gap-2">
@@ -159,10 +158,10 @@ export function RegisterForm() {
           </div>
         </Field>
         <Field label="Password" error={errors.password}>
-          <Input value={f.password} onChange={set("password")} invalid={!!errors.password} type="password" autoComplete="new-password" placeholder="At least 8 characters" />
+          <Input value={f.password} onChange={set("password")} invalid={!!errors.password} type="password" autoComplete="new-password" />
         </Field>
         <Field label="Confirm password" error={errors.confirm}>
-          <Input value={f.confirm} onChange={set("confirm")} invalid={!!errors.confirm} type="password" autoComplete="new-password" placeholder="Repeat password" />
+          <Input value={f.confirm} onChange={set("confirm")} invalid={!!errors.confirm} type="password" autoComplete="new-password" />
         </Field>
       </div>
       <Button type="submit" loading={loading} className="w-full">

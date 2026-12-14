@@ -313,7 +313,7 @@ export function GrievanceForm({ student, initialCategory }: { student: Student; 
         <h2 className="font-semibold text-ink">Your grievance</h2>
         <div className="mt-5 space-y-5">
           <Field label="Subject" error={errors.subject}>
-            <Input onFocus={() => setFocus("subject")} onBlur={() => setFocus(null)} value={subject} onChange={(e) => setSubject(e.target.value)} invalid={!!errors.subject} placeholder="e.g. Internal marks not updated for Data Structures" maxLength={200} />
+            <Input onFocus={() => setFocus("subject")} onBlur={() => setFocus(null)} value={subject} onChange={(e) => setSubject(e.target.value)} invalid={!!errors.subject} maxLength={200} />
           </Field>
           <Field label="Detailed description" error={errors.description}>
             <Textarea
@@ -323,7 +323,6 @@ export function GrievanceForm({ student, initialCategory }: { student: Student; 
               onChange={(e) => setDescription(e.target.value)}
               invalid={!!errors.description}
               rows={6}
-              placeholder="What happened, when, and who is involved? What outcome would you like?"
               maxLength={5000}
             />
             <p className="mt-1 text-right text-xs text-muted">{description.length}/5000</p>

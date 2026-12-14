@@ -29,7 +29,7 @@ export function ForgotForm() {
       {sent && <Alert tone="success">If an account exists for {email.trim()}, a reset link is on its way. Check your inbox.</Alert>}
       {error && <Alert>{error}</Alert>}
       <Field label="Email">
-        <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@university.edu" autoComplete="email" />
+        <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
       </Field>
       <Button type="submit" loading={loading} className="w-full">
         Send reset link

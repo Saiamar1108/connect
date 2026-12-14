@@ -5,7 +5,7 @@
 //   node --env-file=.env.local scripts/demo-tickets.mjs remove   # delete them (and their messages/history)
 //
 // Demo tickets are marked by a subject that starts with "[Demo]". They are raised by the
-// first student account (or --roll 25MVCAIR0003) and go to that student's section coach.
+// first student account (or --roll <roll number>) and go to that student's section coach.
 // Requires NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. Run locally only.
 import { createClient } from "@supabase/supabase-js";
 import { parseArgs } from "node:util";

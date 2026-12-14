@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState, useTransition } from "react";
+import { Children, useMemo, useState, useTransition } from "react";
+import { Reveal } from "@/components/ui/reveal";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, CheckCircle2, CornerUpLeft, Gavel, Loader2, Quote, ShieldAlert, TrendingDown, TrendingUp } from "lucide-react";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -157,7 +158,7 @@ export function VcHome({
   const maxDay = Math.max(1, ...m.raised, ...m.closed);
 
   return (
-    <div className="space-y-10">
+    <RevealStack>
       <CheckupHero
         name={name}
         periods={periods}
@@ -223,7 +224,7 @@ export function VcHome({
                 key={s.id}
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.08 + i * 0.05, ease }}
+                transition={{ duration: 0.3, delay: i * 0.02, ease }}
                 className="card p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
               >
                 <div className="flex items-center justify-between">
@@ -248,7 +249,7 @@ export function VcHome({
                         key={st}
                         initial={{ width: 0 }}
                         animate={{ width: `${(s.c[st] / s.rows.length) * 100}%` }}
-                        transition={{ duration: reduce ? 0 : 0.8, delay: 0.25 + i * 0.05, ease }}
+                        transition={{ duration: reduce ? 0 : 0.3, delay: i * 0.02, ease }}
                         className={cn("h-full", st === "RESOLVED" ? "bg-emerald-500" : st === "IN_PROGRESS" ? "bg-amber-400" : st === "OPEN" ? "bg-[#3a5cf0]" : "bg-rose-500")}
                       />
                     ))}
@@ -296,13 +297,13 @@ export function VcHome({
                   <motion.span
                     initial={{ height: 0 }}
                     animate={{ height: `${(m.raised[i] / maxDay) * 100}%` }}
-                    transition={{ duration: reduce ? 0 : 0.7, delay: 0.3 + i * 0.03, ease }}
+                    transition={{ duration: reduce ? 0 : 0.3, delay: i * 0.02, ease }}
                     className="w-1/2 min-h-[2px] rounded-t-[3px] bg-saffron-500"
                   />
                   <motion.span
                     initial={{ height: 0 }}
                     animate={{ height: `${(m.closed[i] / maxDay) * 100}%` }}
-                    transition={{ duration: reduce ? 0 : 0.7, delay: 0.35 + i * 0.03, ease }}
+                    transition={{ duration: reduce ? 0 : 0.3, delay: i * 0.02, ease }}
                     className="w-1/2 min-h-[2px] rounded-t-[3px] bg-paper/70"
                   />
                 </div>
@@ -341,7 +342,7 @@ export function VcHome({
                       <motion.span
                         initial={{ width: 0 }}
                         animate={{ width: `${(n / m.topics[0][1]) * 100}%` }}
-                        transition={{ duration: reduce ? 0 : 0.8, ease }}
+                        transition={{ duration: reduce ? 0 : 0.3, ease }}
                         className="block h-full rounded-full bg-ink"
                       />
                     </span>
@@ -354,6 +355,23 @@ export function VcHome({
         </section>
       </div>
 
+    </RevealStack>
+  );
+}
+
+/** Each section fades up quickly as it scrolls into view (once). The hero shows immediately. */
+function RevealStack({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="space-y-10">
+      {Children.toArray(children).map((c, i) =>
+        i === 0 ? (
+          c
+        ) : (
+          <Reveal key={i} y={12} transition={{ duration: 0.28, ease }}>
+            {c}
+          </Reveal>
+        ),
+      )}
     </div>
   );
 }
@@ -373,7 +391,7 @@ function DeskCard({ t, why, index }: { t: GrievanceRow; why?: HistoryLite; index
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
-      transition={{ duration: 0.45, delay: index * 0.06, ease }}
+      transition={{ duration: 0.3, delay: index * 0.02, ease }}
       className="card relative overflow-hidden p-5"
     >
       <span className="absolute inset-y-0 left-0 w-1 bg-rose-600" />

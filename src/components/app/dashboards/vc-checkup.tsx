@@ -62,7 +62,7 @@ export function CheckupHero({
     <motion.section
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease }}
+      transition={{ duration: 0.3, ease }}
       className="overflow-hidden rounded-3xl bg-ink text-paper"
     >
       <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[1fr_260px]">
@@ -98,7 +98,7 @@ export function CheckupHero({
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35, delay: reduce ? 0 : i * 0.06, ease }}
+                  transition={{ duration: 0.35, delay: reduce ? 0 : i * 0.02, ease }}
                   className="flex gap-3 text-[15px] leading-relaxed"
                 >
                   <span
@@ -130,7 +130,7 @@ export function CheckupHero({
                 strokeDasharray={c}
                 initial={false}
                 animate={{ strokeDashoffset: c * (1 - pct / 100) }}
-                transition={{ duration: reduce ? 0 : 0.9, ease }}
+                transition={{ duration: reduce ? 0 : 0.3, ease }}
               />
             </svg>
             <div className="absolute inset-0 grid place-items-center">
@@ -189,7 +189,7 @@ export function AttentionFlags({ flags }: { flags: Flag[] }) {
               </>
             );
             return (
-              <motion.div key={f.title} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.05, ease }}>
+              <motion.div key={f.title} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: i * 0.02, ease }}>
                 {f.href ? (
                   <a href={f.href} className="card flex items-start gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-lift">
                     {body}

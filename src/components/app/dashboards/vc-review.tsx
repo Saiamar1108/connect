@@ -101,14 +101,14 @@ export function VcReview({
               key={c.k + p.id}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.05, ease }}
+              transition={{ duration: 0.3, delay: i * 0.02, ease }}
               className="card p-4"
             >
               <span className={cn("grid size-9 place-items-center rounded-lg", c.tone)}>
                 <c.icon className="size-4" />
               </span>
               <p className="mt-3 text-3xl font-semibold tracking-tight text-ink">
-                <Counter value={c.v} duration={0.6} />
+                <Counter value={c.v} duration={0.4} />
               </p>
               <p className="flex items-center gap-2 text-sm font-medium text-ink">
                 {c.k}
@@ -130,7 +130,7 @@ export function VcReview({
                 key={p.id}
                 initial={{ width: 0 }}
                 animate={{ width: `${w.pct ?? 0}%` }}
-                transition={{ duration: reduce ? 0 : 0.9, ease }}
+                transition={{ duration: reduce ? 0 : 0.3, ease }}
                 className="h-full bg-emerald-500"
               />
             </div>

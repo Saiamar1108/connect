@@ -76,10 +76,10 @@ export function TrackForm({ configured }: { configured: boolean }) {
         {error && <Alert>{error}</Alert>}
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Ticket number">
-            <Input value={ticket} onChange={(e) => setTicket(e.target.value.toUpperCase())} placeholder="CON-2026-0001" className="font-mono" />
+            <Input value={ticket} onChange={(e) => setTicket(e.target.value.toUpperCase())} className="font-mono" />
           </Field>
           <Field label="Registered email">
-            <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@student.university.edu" />
+            <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </Field>
         </div>
         <Button type="submit" loading={loading} className="w-full sm:w-auto">

@@ -1,4 +1,4 @@
--- Migration: widen the roll number rule to 25 + 3-8 letters + 3-5 digits (e.g. 25MVCAIR0003).
+-- Migration: widen the roll number rule to 25 + 3-8 letters + 3-5 digits (e.g. 25ABCDE0001).
 -- Run once in the Supabase SQL Editor on a database that already has schema.sql applied.
 -- Safe to run more than once.
 
@@ -22,7 +22,7 @@ begin
     dept := null;
   end if;
   if roll is not null and roll !~ '^25[A-Z]{3,8}[0-9]{3,5}$' then
-    raise exception 'Roll number must look like 25MVCAIR0003';
+    raise exception 'Roll number must be 25, then 3-8 letters, then 3-5 digits';
   end if;
 
   insert into public.profiles (id, full_name, email, student_id, phone, department_id, year, role)
