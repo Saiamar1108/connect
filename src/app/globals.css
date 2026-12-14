@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /*
+   * CONNECT palette: "Ink and saffron". Solid colours only, no gradients.
+   *   paper    warm off-white page background (60%)
+   *   ink      deep navy for text, dark panels and the primary button (30%)
+   *   saffron  bright highlight fills, always with ink text on top (10%)
+   *   brand    brick red: the text-safe accent for links, labels and emphasis
+   * Status colours (blue / amber / emerald / rose) appear only in badges and charts.
+   */
+  --color-paper: #faf6ef;
+  --color-ink: #13203b;
+  --color-ink-soft: #434a5e;
+  --color-muted: #6a6e7a;
+  --color-line: #ebe3d4;
+  --color-mist: #f4eee3;
+  --color-cloud: #efe7d8;
+
+  /* brick red */
+  --color-brand-50: #fdf2ec;
+  --color-brand-100: #f9e0d3;
+  --color-brand-200: #f1c0a9;
+  --color-brand-300: #e79a7a;
+  --color-brand-400: #d8734e;
+  --color-brand-500: #c24e2c;
+  --color-brand-600: #b4441f;
+  --color-brand-700: #94371a;
+  --color-brand-800: #742c17;
+
+  /* saffron */
+  --color-saffron-50: #fff9eb;
+  --color-saffron-100: #fff3d1;
+  --color-saffron-200: #ffe49a;
+  --color-saffron-300: #f9cf55;
+  --color-saffron-400: #f5bb1f;
+  --color-saffron-500: #f2a900;
+  --color-saffron-600: #d18f00;
+  --color-saffron-700: #8a5a00;
+
+  /* Flat illustration colours for the student character only */
+  --color-skin: #f1c7a3;
+  --color-skin-shade: #e3a982;
+
+  --shadow-soft: 0 1px 2px rgb(19 32 59 / 0.05);
+  --shadow-lift: 0 1px 2px rgb(19 32 59 / 0.05), 0 12px 32px -12px rgb(19 32 59 / 0.18);
+  --shadow-glow: 0 1px 2px rgb(19 32 59 / 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-saffron-200);
+  color: var(--color-ink);
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-soft;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-muted/70 outline-none transition duration-200 hover:border-ink/25 focus:border-ink focus:ring-4 focus:ring-saffron-200 disabled:cursor-not-allowed disabled:bg-mist disabled:text-muted;
+  }
+  .field-error {
+    @apply border-red-300 focus:border-red-400 focus:ring-red-100;
+  }
+  /* Editorial section label: short rule + small caps text */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-600 before:block before:h-px before:w-6 before:bg-brand-600;
+  }
+  /* Faint dotted paper texture: single colour */
+  .dot-bg {
+    background-image: radial-gradient(rgb(19 32 59 / 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
